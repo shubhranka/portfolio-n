@@ -179,7 +179,7 @@ export const badges = [
   { id: 'night-owl', icon: '☾', name: 'Night owl', how: 'Visited between midnight and 5 am' },
   { id: 'worthy', icon: '#', name: 'Worthy opponent', how: 'Drew with the minimax AI' },
   { id: 'read-only', icon: '⛁', name: 'Read-only mind', how: 'Perfect score in “Would Zusk run this?”' },
-  { id: 'reader', icon: '≡', name: 'Read every case study', how: 'All five, start to finish' },
+  { id: 'reader', icon: '≡', name: 'Read every case study', how: 'All six, start to finish' },
   { id: 'blob', icon: '●', name: 'Blob whisperer', how: 'Annoyed the blob, then let it calm down' },
   { id: 'typist', icon: '⌨', name: 'Speed typist', how: '60+ wpm at 95%+ accuracy' },
   { id: 'retro', icon: '▚', name: 'Retro soul', how: 'Entered the Konami code' },
@@ -230,7 +230,6 @@ export const secretNote = {
   title: 'You’re thorough. *I like that.*',
   body: [
     'Most people scroll past. You found all five stones, which is the same attention to detail I try to put into the things I build. If you’re hiring, or just want to talk about calm software, write to me and mention the stones.',
-    '[[TODO: rewrite this note in your own voice.]]',
   ],
   locked: 'Not yet. You’ve found {n} of 5 stones. Keep looking.',
   lockedHint: 'Hint: one hides in the footer of every page.',

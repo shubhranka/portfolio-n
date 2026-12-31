@@ -1,6 +1,6 @@
 # Shubhranka Varma · Portfolio
 
-"Calm Software": a dark-first personal site built with Vite, TypeScript and Three.js. It has a home page, five case studies and a `~` terminal.
+"Calm Software": a dark-first personal site built with Vite, TypeScript and Three.js. It has a home page, six case studies and a `~` terminal.
 
 ## Run it
 
@@ -29,15 +29,12 @@ Still to fill in:
 | What | Where |
 | --- | --- |
 | Photo | Put it in `public/me.jpg` and set `profile.photo = '/me.jpg'` |
-| Jourme one-liner | the `jourme` project |
 | Chalky screenshot | Add an image under `public/work/chalky/` and set `hero.src` (plus `gallery` if you like) |
 | Ask-me / Sentinel screenshots (optional) | These have no hero image. To add one, put it in `public/work/<slug>/` and add `hero: { src, alt }` to that `caseStudy` |
-| Hackathon details, Chalky role, "What I learned" | the matching `caseStudy` fields |
-| Secret-page note (`[[TODO]]`) | `secretNote` in `src/extras.ts`, shown at `/secret` after 5/5 stones |
 | Zusk stone word | It's the last word of Zusk's last "What I learned" item, so it follows whatever you write there |
 | Live features | Off until you set up Supabase (see **Live features** below) |
 
-The case studies are drafted from each repo's README. Chalky's README is the Next.js starter, so its case study is inferred from `package.json` and is flagged for review.
+The case studies are drafted from each repo's README.
 
 ### Demos, games and secrets
 
@@ -61,7 +58,7 @@ Copy and data for the playful parts of the site (demo scripts, glossary, and lat
   - highlighting the last word of the Zusk case study (currently the last word of its last "What I learned" item, so it moves when you rewrite that text)
   - a perfect score in the SQL game
 
-  Each find glows and shows a toast. The nav counter stays hidden until the first find, then fills five amber dots. Clicking it opens the progress shelf. 5/5 unlocks `/secret`, whose note is `secretNote` (marked TODO). `/secret` is only locked in the browser, so the note is visible to anyone who reads the source.
+  Each find glows and shows a toast. The nav counter stays hidden until the first find, then fills five amber dots. Clicking it opens the progress shelf. 5/5 unlocks `/secret`, whose note is `secretNote`. `/secret` is only locked in the browser, so the note is visible to anyone who reads the source.
 - **Badges.** There are nine, in `badges`. Toasts appear bottom-right, stack up to three, leave after four seconds and let clicks pass through. The shelf opens from the stone counter or the "Badges earned" chip on /play.
   - *Add a badge:* add `{ id, icon, name, how }` to `badges`, then call `award('<id>')` from `src/lib/progress.ts` wherever it's earned.
   - *Speed typist:* the threshold is `typistBar`.

@@ -13,6 +13,10 @@ const visuals: Record<NonNullable<Project['visual']>, () => string> = {
     <div class="v-zusk" aria-hidden="true">
       <img src="/work/zusk/hero.png" alt="" loading="lazy" decoding="async" width="1440" height="900" />
     </div>`,
+  tunneldrive: () => `
+    <div class="v-tunneldrive" aria-hidden="true">
+      <img src="/work/tunneldrive/fix.png" alt="" loading="lazy" decoding="async" width="1440" height="900" />
+    </div>`,
   pdf: () => `
     <div class="v-pdf" aria-hidden="true"><span></span><span></span>
       <span><i style="width:90%"></i><i class="hl" style="width:70%"></i><i style="width:80%"></i><i style="width:60%"></i></span>
@@ -24,7 +28,7 @@ const visuals: Record<NonNullable<Project['visual']>, () => string> = {
   sentinel: () => `
     <div class="v-sentinel" aria-hidden="true"><div>
       <b>Sentinel</b>
-      <p>Rent of ₹12,000 is due tomorrow and your balance just went negative. Cover it from investments?</p>
+      <p>Rent of ₹12,000 is due tomorrow and your balance just went negative. Cover it from savings?</p>
       <div class="row"><span>Approve</span><span>Not now</span></div>
     </div></div>`,
   chalky: () => `
@@ -36,7 +40,9 @@ const visuals: Record<NonNullable<Project['visual']>, () => string> = {
 };
 
 function bentoTile(p: Project, i: number) {
-  const size = i === 0 ? 'tile-feature' : i < 3 ? 'tile-md' : 'tile-wide';
+  // After the first three, tiles sit two to a row; an odd one out gets a full row.
+  const full = i === 3 && caseStudies.length % 2 === 0;
+  const size = i === 0 ? 'tile-feature' : i < 3 ? 'tile-md' : full ? 'tile-full' : 'tile-wide';
   const extra = p.visual === 'chalky' ? ' tile-dots' : '';
   const visual = p.visual ? visuals[p.visual]() : '';
   const top =
@@ -48,7 +54,7 @@ function bentoTile(p: Project, i: number) {
       ${top}
       <h3>${esc(p.name)}</h3>
       <p>${fmt(p.blurb)}</p>
-      ${i === 0 ? tags(p) : ''}
+      ${i === 0 || full ? tags(p) : ''}
       ${visual}
     </a>`;
   // A link can't hold another link, so the demo shortcut sits beside the tile.
