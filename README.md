@@ -16,7 +16,7 @@ npx lighthouse http://localhost:4173/ --form-factor=mobile --view   # with previ
 
 ## Editing content
 
-**All content lives in [`src/data.ts`](src/data.ts):** profile (including the résumé at `public/resume.pdf` and the `elsewhere` profile links), projects, case studies, toolbox, lab and contact. The pages and the terminal read from it, so you never need to edit HTML.
+**All content lives in [`src/data.ts`](src/data.ts):** profile (including the résumé at `/resume.pdf`, see **Résumé** below and the `elsewhere` profile links), projects, case studies, toolbox, lab and contact. The pages and the terminal read from it, so you never need to edit HTML.
 
 Placeholders are marked so they're easy to find, and they stay visibly marked on the site until you replace them:
 
@@ -35,6 +35,15 @@ Still to fill in:
 | Live features | Off until you set up Supabase (see **Live features** below) |
 
 The case studies are drafted from each repo's README.
+
+### Résumé
+
+`/resume.pdf` is exported live from a Google Doc by [`api/resume.ts`](api/resume.ts), so editing the doc updates the site within about five minutes, with no deploy.
+
+- **Set up:** share the doc as "Anyone with the link: Viewer", then add `RESUME_DOC_ID` (the part of the link between `/d/` and `/edit`) in Vercel under **Settings → Environment Variables**, and redeploy.
+- **Backup:** if Google can't be reached or the doc isn't shared, visitors get `public/resume-backup.pdf`. Replace it now and then. `npm run dev` and `npm run preview` always serve it.
+- **Don't add a `public/resume.pdf`:** Vercel serves a real file before the live version.
+- **Check it:** the `x-resume-source` response header says `google-docs` or `backup`.
 
 ### Demos, games and secrets
 

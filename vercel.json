@@ -4,6 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "rewrites": [{ "source": "/resume.pdf", "destination": "/api/resume" }],
   "headers": [
     {
       "source": "/assets/(.*)",
